@@ -75,9 +75,19 @@ and c.creation_date < '2001-01-01'
 SET SQL_SAFE_UPDATES = 0;
 delete from academic_logs where log_time<'2024-05-20 00:00:00';
 p3
-select full_name,major,gpa from students where gpa > 3.8 or major = 'Kỹ thuật PM';
-select course_name,course_code from courses where creation_date between '1998-01-01' AND '2001-12-31' and course_code like 'A%';
-select enrollment_id,enroll_time,credits from enrollments order by credits desc limit 2 offset 2;
+select full_name,major,gpa 
+from students 
+where gpa > 3.8 
+ major = 'Kỹ thuật PM';
+select course_name,course_code 
+from courses 
+where creation_date 
+between '1998-01-01' and '2001-12-31' 
+and course_code like 'A%';
+select enrollment_id,enroll_time,credits 
+from enrollments 
+order by credits desc 
+limit 2 offset 2;
 p4
 select c.course_name,s.full_name,s.major,e.credits,e.enroll_time
 from enrollments as e
@@ -86,12 +96,25 @@ on e.course_id = c.course_id
 join students as s 
 on e.student_id = s.student_id;
 
-select s.full_name, sum(e.credits) from students as s join enrollments as e on s.student_id = e.student_id where e.status = 'Completed' group by s.student_id, s.full_name having sum(e.credits)>120;
+select s.full_name, sum(e.credits) 
+from students as s 
+join enrollments as e 
+on s.student_id = e.student_id 
+where e.status = 'Completed' 
+group by s.student_id, s.full_name 
+having sum(e.credits)>120;
 
-select student_id,full_name,gpa from students order by gpa desc
+select student_id,full_name,gpa 
+from students 
+order by gpa desc
 p5
 create index idx_enrollments_status_credits
-ON enrollments (status, credits);
+on enrollments (status, credits);
 
-create view summarry as select s.full_name, count(e.enrollment_id),sum(e.credits) from students as s join enrollments as e on s.student_id = e.student_id where e.status <>'Dropped' group by s.full_name, s.student_id
+create view summarry as select s.full_name, count(e.enrollment_id),sum(e.credits) 
+from students as s 
+join enrollments as e 
+on s.student_id = e.student_id 
+where e.status <>'Dropped' 
+group by s.full_name, s.student_id
 select*from summarry
